@@ -619,8 +619,22 @@ export default function CharacterPage({ character }: Props) {
         </div>
 
         {/* Columna central: carrusel */}
-        <div className="col-center" onClick={e => { e.stopPropagation(); setPaused(true) }}>
-          <Carousel3D items={carouselItems} onActiveChange={handleActiveChange} paused={paused} hint={t('Arrastra para girar', 'Drag to rotate')} />
+        <div className="col-center">
+          <div style={{ position: 'relative' }}>
+            <Carousel3D
+              items={carouselItems}
+              onActiveChange={handleActiveChange}
+              paused={paused}
+              hint={t('Arrastra para girar', 'Drag to rotate')}
+            />
+            <button
+              className="carousel-pause-btn"
+              onClick={() => setPaused(p => !p)}
+              aria-label={paused ? t('Reanudar', 'Resume') : t('Pausar', 'Pause')}
+            >
+              {paused ? '▶' : '⏸'}
+            </button>
+          </div>
         </div>
 
         {/* Columna derecha: descripción de la card activa */}
