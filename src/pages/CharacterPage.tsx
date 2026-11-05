@@ -180,7 +180,6 @@ export default function CharacterPage({ character }: Props) {
   const [activeIdx, setActiveIdx] = useState(0)
   const [paused, setPaused] = useState(false)
   const handleActiveChange = useCallback((idx: number) => setActiveIdx(idx), [])
-
   const name    = lang === 'es' ? character.nameEs    : character.nameEn
   const origin  = lang === 'es' ? character.originEs  : character.originEn
   const history = lang === 'es' ? character.historyEs : character.historyEn
@@ -505,7 +504,6 @@ export default function CharacterPage({ character }: Props) {
           backgroundRepeat: 'no-repeat',
         }),
       } as React.CSSProperties}
-      onClick={() => setPaused(false)}
     >
       <div className="three-col-layout">
         {/* Columna izquierda: nombre y descripción del juego */}
@@ -620,7 +618,7 @@ export default function CharacterPage({ character }: Props) {
 
         {/* Columna central: carrusel */}
         <div className="col-center">
-          <div style={{ position: 'relative' }}>
+          <div style={{ position: 'relative', pointerEvents: 'none' }}>
             <Carousel3D
               items={carouselItems}
               onActiveChange={handleActiveChange}
@@ -629,8 +627,12 @@ export default function CharacterPage({ character }: Props) {
             />
             <button
               className="carousel-pause-btn"
-              onClick={() => setPaused(p => !p)}
+              onClick={(e) => {
+                e.stopPropagation()
+                setPaused(p => !p)
+              }}
               aria-label={paused ? t('Reanudar', 'Resume') : t('Pausar', 'Pause')}
+              style={{ borderColor: desc.color }}
             >
               {paused ? '▶' : '⏸'}
             </button>

@@ -892,6 +892,14 @@ main { width: 100%; height: 100%; padding-top: var(--header-h); }
 @media (max-width: 700px) {
   :root { --panel-w: 100%; }
 
+  .carousel-pause-btn {
+    margin-top: 12px;
+    margin-bottom: 4px;
+    width: 40px;
+    height: 40px;
+    font-size: 0.9rem;
+  }
+
   /* Header: mostrar hamburguesa, ocultar nav */
   .app-header { padding: 0 14px; gap: 6px; }
   .nav-desktop { display: none; }
@@ -1021,4 +1029,34 @@ main { width: 100%; height: 100%; padding-top: var(--header-h); }
 
   /* ── Character page ── */
   .character-page { flex-direction: row; }
+}
+
+.carousel-pause-btn {
+  margin-top: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: all;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  z-index: 9999;
+}
+
+.carousel-pause-btn:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: rgba(255,255,255,0.5);
+  transform: scale(1.1);
+}
+
+.carousel-pause-btn:active {
+  transform: scale(0.95);
 }
