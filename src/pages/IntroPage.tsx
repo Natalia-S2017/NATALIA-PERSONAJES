@@ -1,3 +1,4 @@
+import { useEffect } from 'react' 
 import { useNavigate } from 'react-router-dom'
 import { Canvas } from '@react-three/fiber'
 import { OrbitControls, Stars } from '@react-three/drei'
@@ -13,7 +14,25 @@ const chars = [
 export default function IntroPage() {
   const { t } = useLang()
   const navigate = useNavigate()
+  useEffect(() => {
+  const audio = new Audio('/NATALIA-PERSONAJES/Sounds/inicio.mp3')
+  audio.loop = true
+  audio.volume = 0.4
 
+  const playAudio = () => {
+    audio.play().catch(() => {})
+    document.removeEventListener('click', playAudio)
+  }
+
+  document.addEventListener('click', playAudio)
+
+  return () => {
+    document.removeEventListener('click', playAudio)
+    audio.pause()
+    audio.currentTime = 0
+  }
+  
+}, [])
   return (
     <div className="page intro-page">
 

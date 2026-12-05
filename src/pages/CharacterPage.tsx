@@ -75,11 +75,13 @@ const CARD_H = 340
 const RADIUS_X = 300   // radio horizontal del carrusel
 const SPIN_SPEED = 0.25 // radianes por segundo
 
-function Carousel3D({ items, onActiveChange, paused, hint }: {
+  function Carousel3D({ items, onActiveChange, paused, hint, onNext, onPrev }: {
   items: CarouselItem[]
   onActiveChange: (idx: number) => void
   paused: boolean
   hint: string
+  onNext?: () => void
+  onPrev?: () => void
 }) {
   const n = items.length
   const angleRef = useRef(0)
@@ -89,6 +91,12 @@ function Carousel3D({ items, onActiveChange, paused, hint }: {
   const cardRefs = useRef<(HTMLDivElement | null)[]>([])
   const innerCardRefs = useRef<(HTMLDivElement | null)[]>([])
   const pausedRef = useRef(paused)
+const goNext = () => { angleRef.current -= (2 * Math.PI) / n }
+const goPrev = () => { angleRef.current += (2 * Math.PI) / n }
+useEffect(() => {
+  if (onNext) (window as any).__carouselNext = goNext
+  if (onPrev) (window as any).__carouselPrev = goPrev
+}, [n])
 
   useEffect(() => { pausedRef.current = paused }, [paused])
 
@@ -187,7 +195,35 @@ export default function CharacterPage({ character }: Props) {
   const creator = lang === 'es' ? character.creatorEs : character.creatorEn
   const gameTitle = lang === 'es' ? character.gameTitleEs : character.gameTitleEn
   const gameDesc  = lang === 'es' ? character.gameDescEs  : character.gameDescEn
+const audioRef = useRef<HTMLAudioElement | null>(null)
 
+useEffect(() => {
+  const soundMap: Record<string, string> = {
+    mario:  '/NATALIA-PERSONAJES/Sounds/mario.mp3',
+    pacman: '/NATALIA-PERSONAJES/Sounds/pacman.mp3',
+    crash:  '/NATALIA-PERSONAJES/Sounds/crash.mp3',
+  }
+  const src = soundMap[character.id]
+  if (!src) return
+
+  const audio = new Audio(src)
+  audio.loop = true
+  audio.volume = 0.4
+
+  const playAudio = () => {
+    audio.play().catch(() => {})
+    document.removeEventListener('click', playAudio)
+  }
+
+  document.addEventListener('click', playAudio)
+  audioRef.current = audio
+
+  return () => {
+    document.removeEventListener('click', playAudio)
+    audio.pause()
+    audio.currentTime = 0
+  }
+}, [character.id])
   // Items del carrusel
   const carouselItems: CarouselItem[] = [
     { id: character.id, label: name, color: character.color },
@@ -618,7 +654,7 @@ export default function CharacterPage({ character }: Props) {
 
         {/* Columna central: carrusel */}
         <div className="col-center">
-          <div style={{ position: 'relative', pointerEvents: 'none' }}>
+          <div style={{ position: 'relative' }}>
             <Carousel3D
               items={carouselItems}
               onActiveChange={handleActiveChange}
@@ -636,6 +672,7 @@ export default function CharacterPage({ character }: Props) {
             >
               {paused ? '▶' : '⏸'}
             </button>
+
           </div>
         </div>
 

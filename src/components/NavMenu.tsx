@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
-import { NavLink, useNavigate } from 'react-router-dom'
+import { NavLink, useNavigate, useLocation } from 'react-router-dom'
 import { useLang } from '../context/LanguageContext'
 
 export default function NavMenu() {
@@ -15,7 +15,11 @@ export default function NavMenu() {
     { to: '/crash', label: 'Crash Bandicoot' },
     { to: '/creditos', label: t('Créditos', 'Credits') },
   ]
-
+  const location = useLocation()
+  const routes = ['/', '/mario', '/pacman', '/crash', '/creditos']
+  const currentIndex = routes.indexOf(location.pathname)
+  const prevRoute = routes[(currentIndex - 1 + routes.length) % routes.length]
+  const nextRoute = routes[(currentIndex + 1) % routes.length]
   const go = (to: string) => { setOpen(false); navigate(to) }
 
   const overlay = open ? createPortal(
