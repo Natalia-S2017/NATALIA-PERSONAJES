@@ -4,8 +4,20 @@ import CharacterPage from './pages/CharacterPage'
 import CreditsPage from './pages/CreditsPage'
 import NavMenu from './components/NavMenu'
 import LanguageSelector from './components/LanguageSelector'
+import { useState, useEffect } from 'react'
 import { CHARACTERS } from './data/characters'
 
+function LoadingScreen() {
+  return (
+    <div className="loading-screen">
+      <p className="loading-title">🎮 Recorrido Virtual 3D</p>
+      <div className="loading-bar-container">
+        <div className="loading-bar" />
+      </div>
+      <p className="loading-text">Cargando experiencia...</p>
+    </div>
+  )
+}
 function NavArrows() {
   const navigate = useNavigate()
   const location = useLocation()
@@ -44,6 +56,14 @@ return (
 }
 
 export default function App() {
+const [loading, setLoading] = useState(true)
+
+useEffect(() => {
+  const timer = setTimeout(() => setLoading(false), 2500)
+  return () => clearTimeout(timer)
+}, [])
+
+if (loading) return <LoadingScreen />
   return (
     <div className="app">
       <header className="app-header">
