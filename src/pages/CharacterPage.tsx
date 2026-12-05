@@ -40,7 +40,11 @@ function CardScene({ id }: { id: string }) {
       <ambientLight intensity={0.7} />
       <directionalLight position={[3, 5, 3]} intensity={1.4} />
       <pointLight position={[-3, 2, 2]} intensity={0.6} color="#aaaaff" />
-      <Suspense fallback={null}>
+      <Suspense fallback={<mesh>
+    <boxGeometry args={[0.5, 0.5, 0.5]} />
+    <meshStandardMaterial color="#8866ff" />
+  </mesh>
+}>
         <SceneErrorBoundary>
           {id === 'mario'    && <MarioModel    autoSpin={false} />}
           {id === 'pacman'   && <PacManGLBModel autoSpin={false} />}
