@@ -6,15 +6,25 @@ import NavMenu from './components/NavMenu'
 import LanguageSelector from './components/LanguageSelector'
 import { useState, useEffect } from 'react'
 import { CHARACTERS } from './data/characters'
-
+import { useProgress } from '@react-three/drei'
 function LoadingScreen() {
+  const { active, progress } = useProgress()
+
+  // Solo se oculta cuando Three.js termina de cargar todo y llega al 100%
+  if (!active && progress === 100) return null
+
   return (
     <div className="loading-screen">
       <p className="loading-title">🎮 Recorrido Virtual 3D</p>
       <div className="loading-bar-container">
-        <div className="loading-bar" />
+        <div
+          className="loading-bar"
+          style={{ width: `${Math.round(progress)}%` }}
+        />
       </div>
-      <p className="loading-text">Cargando experiencia...</p>
+      <p className="loading-text">
+        Cargando experiencia... {Math.round(progress)}%
+      </p>
     </div>
   )
 }
